@@ -1,0 +1,15 @@
+options(repos=c(CRAN="https://cloud.r-project.org"), Ncpus=4)
+ok <- function(p) requireNamespace(p, quietly=TRUE)
+# remove the broken new msigdbr if present
+try(remove.packages("msigdbr"), silent=TRUE)
+if(!ok("babelgene")) install.packages("babelgene")
+A <- "https://cran.r-project.org/src/contrib/Archive"
+install.packages(file.path(A,"msigdbr/msigdbr_7.5.1.tar.gz"), repos=NULL, type="source")
+suppressMessages(library(msigdbr)); library(jsonlite)
+cat("msigdbr version:", as.character(packageVersion("msigdbr")), "\n")
+h <- msigdbr(species="Homo sapiens", category="H")
+sets <- split(h$gene_symbol, h$gs_name)
+sets <- lapply(sets, function(x) sort(unique(x)))
+cat("Hallmark sets:", length(sets), "\n")
+write(toJSON(sets, auto_unbox=TRUE), "_work/hallmark50.json")
+cat("=== HALLMARK2 DONE ===\n")
