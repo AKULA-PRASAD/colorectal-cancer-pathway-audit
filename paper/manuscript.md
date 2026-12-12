@@ -259,7 +259,8 @@ breadth and resolution not previously reported.
 Public datasets: GEO GSE39582, GSE143985, GSE41258, GSE20685, GSE31210, GSE9891, GSE62254,
 GSE132465; TCGA-COAD via UCSC Xena. References: MSigDB Hallmark (`msigdbr`), ESTIMATE
 (R-Forge v1.0.13), MCP-counter marker panel. Code, the pathway-audit implementation and all
-analysis scripts: https://github.com/AKULA-PRASAD/colorectal-cancer-pathway-audit . Figures
+analysis scripts: https://github.com/AKULA-PRASAD/colorectal-cancer-pathway-audit (the paper's
+own scripts are in `paper/analysis/`, with a README giving run order and the data sources). Figures
 and per-signature tables for every cohort are provided (`crosstab_*.csv`, `paper_table1.csv`).
 
 ## Figure legends
